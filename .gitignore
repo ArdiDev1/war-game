@@ -1,0 +1,15 @@
+# Compiled binaries
+war_game
+*.o
+*.out
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*~
