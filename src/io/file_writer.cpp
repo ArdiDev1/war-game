@@ -1,4 +1,4 @@
-#include "FileWriter.h"
+#include "file_writer.h"
 #include <stdexcept>
 
 FileWriter::FileWriter(const std::string& path) {
