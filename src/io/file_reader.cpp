@@ -1,7 +1,7 @@
-#include "FileReader.h"
-#include "PlayingCard.h"
-#include "FaceCard.h"
-#include "JokerCard.h"
+#include "file_reader.h"
+#include "playing_card.h"
+#include "face_card.h"
+#include "joker_card.h"
 #include <fstream>
 #include <stdexcept>
 
@@ -27,16 +27,16 @@ Deck FileReader::readDeckFromCSV(const std::string& path) {
                 throw std::runtime_error("Malformed CSV input");
 
             if (suit == "Joker") {
-                deck.addToBottom(std::make_unique<JokerCard>(value));
+                deck.add_to_bottom(std::make_unique<JokerCard>(value));
             } else {
                 int rank = std::stoi(value);
                 if (rank < 1 || rank > 13)
                     throw std::runtime_error("Malformed CSV input");
 
                 if (rank >= 11)
-                    deck.addToBottom(std::make_unique<FaceCard>(suit, rank));
+                    deck.add_to_bottom(std::make_unique<FaceCard>(suit, rank));
                 else
-                    deck.addToBottom(std::make_unique<PlayingCard>(suit, rank));
+                    deck.add_to_bottom(std::make_unique<PlayingCard>(suit, rank));
             }
         }
     } catch (...) {
